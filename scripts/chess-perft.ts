@@ -102,7 +102,7 @@ for (const testCase of cases) {
   assert.equal(moveToSan(pos, ep), 'exd6');
   const next = makeMove(pos, ep);
   assert.equal(next.board[27], '');
-  assert.equal(next.board[43], 'P');
+  assert.equal(next.board[19], 'P');
 }
 
 // Promotion (four options + SAN)
