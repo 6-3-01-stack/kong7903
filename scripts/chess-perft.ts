@@ -11,8 +11,8 @@ import {
   makeMove,
   moveToSan,
   perft,
+  positionKey,
   uci,
-  getFen,
 } from '../lib/chess';
 import { chooseAiMove } from '../lib/chessAi';
 
@@ -115,9 +115,9 @@ for (const testCase of cases) {
   assert.equal(makeMove(pos, q).board[4], 'Q');
 }
 
-// Disambiguation SAN
+// Disambiguation SAN: both rooks can reach d1, so the a-file rook must be named.
 {
-  const pos = fromFen('4k3/8/8/8/8/8/8/R3K2R w KQ - 0 1');
+  const pos = fromFen('4k3/8/8/8/8/8/4K3/R6R w - - 0 1');
   const move = generateLegalMoves(pos).find((m) => uci(m) === 'a1d1')!;
   assert.equal(moveToSan(pos, move), 'Rad1');
 }
@@ -146,14 +146,14 @@ for (const testCase of cases) {
 // Threefold repetition
 {
   const start = initialPosition();
-  const keys = [getFen(start)];
+  const keys = [positionKey(start)];
   let pos = start;
   const cycle = ['g1f3', 'g8f6', 'f3g1', 'f6g8'];
   for (let round = 0; round < 2; round++) {
     for (const target of cycle) {
       const move = generateLegalMoves(pos).find((m) => uci(m) === target)!;
       pos = makeMove(pos, move);
-      keys.push(getFen(pos));
+      keys.push(positionKey(pos));
     }
   }
   const status = getGameStatus(pos, keys);
