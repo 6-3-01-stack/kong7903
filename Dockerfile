@@ -1,8 +1,9 @@
 FROM node:26-alpine
 # The date keys the build cache so this layer installs today's OS fixes; AppJet keeps it current on deploy.
-RUN echo "os-refresh 2026-12-22" && apk upgrade --no-cache
+RUN echo "os-refresh 2026-12-22" && apk upgrade --no-cache && apk add --no-cache openssl
 WORKDIR /app
 COPY package*.json ./
+COPY prisma ./prisma
 RUN npm install
 COPY . .
 RUN npm run build
