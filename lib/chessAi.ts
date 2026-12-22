@@ -252,6 +252,18 @@ export function chooseAiMove(pos: Position, difficulty: Difficulty): Move | null
     return ranked[0].move;
   }
 
-  const ranked = rankMoves(pos, legal, 3, 0);
-  return ranked[0].move;
+  // Hard: root alpha-beta over a 3-ply search with quiescence.
+  const ordered = orderMoves(legal);
+  let alpha = -Infinity;
+  let bestMove = ordered[0];
+  let bestScore = -Infinity;
+  for (let i = 0; i < ordered.length; i++) {
+    const score = -negamax(makeMove(pos, ordered[i]), 2, -Infinity, -alpha, 1);
+    if (score > bestScore) {
+      bestScore = score;
+      bestMove = ordered[i];
+    }
+    if (score > alpha) alpha = score;
+  }
+  return bestMove;
 }
